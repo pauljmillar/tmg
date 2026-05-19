@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaimIQ | Agentic Claims Intelligence | The Mutual Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0d64b6;
+    --blue-dark: #0a4f8f;
+    --blue-deeper: #083d70;
+    --blue-light: #e8f1fc;
+    --blue-mid: #3d85c8;
+    --navy: #0d1f3c;
+    --gray: #6b7280;
+    --gray-light: #9ca3af;
+    --border: #e5e7eb;
+    --surface: #f5f7fa;
+    --white: #ffffff;
+    --green: #16a34a;
+    --amber: #d97706;
+    --red: #dc2626;
+    --font: 'Inter', -apple-system, sans-serif;
+  }
+
+  body { font-family: var(--font); color: var(--navy); background: var(--white); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ── Announce bar ── */
+  .announce {
+    background: var(--blue);
+    color: var(--white);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 20px;
+    letter-spacing: 0.01em;
+  }
+  .announce span { opacity: 0.8; margin: 0 8px; }
+
+  /* ── Nav ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo-mark svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text { font-size: 20px; font-weight: 700; color: var(--navy); }
+  .nav-logo-text span { color: var(--blue); }
+  .nav-byline { font-size: 11px; color: var(--gray); font-weight: 400; margin-top: -2px; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray); transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--blue);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s;
+    cursor: pointer;
+    border: none;
+  }
+  .nav-cta:hover { background: var(--blue-dark); }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-deeper) 50%, var(--blue-dark) 100%);
+    color: var(--white);
+    padding: 96px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: 20%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.02);
+  }
+  .hero-inner { max-width: 1160px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .hero-tag .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; }
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 780px;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 em { font-style: normal; color: #60b0f4; }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    max-width: 600px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn-primary {
+    background: var(--white);
+    color: var(--blue);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: opacity .2s;
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: border-color .2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.8); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat {
+    padding: 28px 24px;
+    background: rgba(255,255,255,0.05);
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-num span { color: #60b0f4; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+  /* ── Sections common ── */
+  section { padding: 80px 48px; }
+  .section-inner { max-width: 1160px; margin: 0 auto; }
+  .section-tag {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .section-h2 {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray);
+    max-width: 600px;
+    line-height: 1.7;
+  }
+
+  /* ── Agent Demo ── */
+  .demo-section { background: var(--surface); }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 48px;
+  }
+  .demo-claim-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .demo-claim-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .claim-badge {
+    background: rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .claim-title { font-size: 15px; font-weight: 600; }
+  .claim-status { margin-left: auto; font-size: 12px; color: #4ade80; display: flex; align-items: center; gap: 5px; }
+  .claim-status::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .demo-claim-body { padding: 20px; }
+  .claim-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .claim-field label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light); font-weight: 600; display: block; margin-bottom: 3px; }
+  .claim-field span { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .docs-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray); margin-bottom: 10px; }
+  .doc-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--navy);
+  }
+  .doc-icon { font-size: 20px; }
+  .doc-name { flex: 1; font-weight: 500; }
+  .doc-size { color: var(--gray); font-size: 12px; }
+  .doc-check { color: var(--green); font-weight: 700; }
+
+  .demo-agent-panel {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .agent-panel-header {
+    background: var(--blue);
+    color: var(--white);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .agent-icon { font-size: 20px; }
+  .agent-name { font-size: 15px; font-weight: 600; }
+  .agent-model { margin-left: auto; font-size: 11px; opacity: 0.75; background: rgba(255,255,255,0.15); padding: 3px 10px; border-radius: 20px; }
+  .agent-steps { padding: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    animation: fadeIn 0.4s ease both;
+  }
+  .step.done { background: #f0fdf4; }
+  .step.active { background: var(--blue-light); }
+  .step.pending { background: var(--surface); opacity: 0.5; }
+  .step-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .step-content { flex: 1; }
+  .step-title { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .step-detail { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.4; }
+  .step-time { font-size: 11px; color: var(--gray-light); margin-left: auto; flex-shrink: 0; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .step:nth-child(1) { animation-delay: 0s; }
+  .step:nth-child(2) { animation-delay: 0.3s; }
+  .step:nth-child(3) { animation-delay: 0.6s; }
+  .step:nth-child(4) { animation-delay: 0.9s; }
+  .step:nth-child(5) { animation-delay: 1.2s; }
+  .step:nth-child(6) { animation-delay: 1.5s; }
+
+  .agent-output {
+    margin: 0 20px 20px;
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 20px;
+    color: var(--white);
+  }
+  .output-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); margin-bottom: 12px; font-weight: 600; }
+  .output-rec { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 4px; }
+  .output-sub { font-size: 13px; color: rgba(255,255,255,0.65); }
+  .output-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .output-btn {
+    padding: 8px 16px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+  }
+  .output-btn.approve { background: #22c55e; color: white; }
+  .output-btn.review { background: rgba(255,255,255,0.12); color: white; }
+  .output-btn.decline { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+  /* ── Features ── */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .feature-card {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 32px 24px;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .feature-card:hover { box-shadow: 0 8px 32px rgba(13,100,182,0.1); border-color: rgba(13,100,182,0.2); }
+  .feature-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--blue-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+  }
+  .feature-title { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+  .feature-desc { font-size: 14px; color: var(--gray); line-height: 1.7; }
+  .feature-link { display: inline-flex; align-items: center; gap: 4px; color: var(--blue); font-size: 13px; font-weight: 600; margin-top: 16px; }
+
+  /* ── How it works ── */
+  .how-section { background: var(--navy); color: var(--white); }
+  .how-section .section-tag { color: #60b0f4; }
+  .how-section .section-h2 { color: var(--white); }
+  .how-section .section-sub { color: rgba(255,255,255,0.7); }
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    position: relative;
+  }
+  .flow-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(8.33% + 28px);
+    right: calc(8.33% + 28px);
+    height: 2px;
+    background: rgba(255,255,255,0.15);
+    z-index: 0;
+  }
+  .flow-step { text-align: center; padding: 0 8px; position: relative; z-index: 1; }
+  .flow-num {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin: 0 auto 16px;
+  }
+  .flow-num.active {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .flow-step-title { font-size: 13px; font-weight: 600; color: var(--white); line-height: 1.4; margin-bottom: 6px; }
+  .flow-step-desc { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.5; }
+
+  /* ── Competitor comparison ── */
+  .compare-section { background: var(--surface); }
+  .compare-table-wrap { margin-top: 48px; overflow-x: auto; }
+  table.compare { width: 100%; border-collapse: collapse; background: var(--white); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  table.compare th { padding: 18px 20px; text-align: left; font-size: 13px; font-weight: 700; background: var(--navy); color: var(--white); }
+  table.compare th.highlight { background: var(--blue); }
+  table.compare td { padding: 16px 20px; font-size: 14px; color: var(--navy); border-bottom: 1px solid var(--border); vertical-align: middle; }
+  table.compare td:not(:first-child) { text-align: center; }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare tr:nth-child(even) td { background: #fafbfd; }
+  table.compare td.highlight { background: var(--blue-light); font-weight: 600; }
+  .check { color: var(--green); font-weight: 700; font-size: 18px; }
+  .cross { color: var(--red); font-weight: 700; font-size: 18px; }
+  .partial { color: var(--amber); font-weight: 600; font-size: 13px; }
+  .row-label { font-weight: 500; color: var(--navy); }
+
+  /* ── Tech stack ── */
+  .tech-section { background: var(--white); }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .tech-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px 20px;
+    background: var(--white);
+    transition: border-color .2s;
+  }
+  .tech-card:hover { border-color: var(--blue); }
+  .tech-layer { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 8px; }
+  .tech-name { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .tech-desc { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+  /* ── RAG flow ── */
+  .rag-flow {
+    margin-top: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 860px;
+  }
+  .rag-step {
+    display: flex;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 32px;
+  }
+  .rag-step:last-child { padding-bottom: 0; }
+  .rag-step::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+  .rag-step:last-child::before { display: none; }
+  .rag-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .rag-content { padding-top: 8px; }
+  .rag-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .rag-desc { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* ── Sprint table ── */
+  .sprint-section { background: var(--surface); }
+  table.sprint { width: 100%; border-collapse: collapse; margin-top: 36px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  table.sprint th { background: var(--navy); color: var(--white); padding: 14px 20px; font-size: 13px; font-weight: 700; text-align: left; }
+  table.sprint td { padding: 14px 20px; font-size: 14px; border-bottom: 1px solid var(--border); background: var(--white); }
+  table.sprint tr:last-child td { border-bottom: none; }
+  .sprint-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .s1 { background: #ede9fe; color: #6d28d9; }
+  .s2 { background: #dbeafe; color: #1d4ed8; }
+  .s3 { background: #dcfce7; color: #15803d; }
+  .s4 { background: #fef3c7; color: #b45309; }
+  .s5 { background: #fce7f3; color: #9d174d; }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: var(--blue);
+    color: var(--white);
+    text-align: center;
+    padding: 80px 48px;
+  }
+  .cta-section h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 20px; }
+  .cta-section p { font-size: 18px; opacity: 0.85; max-width: 560px; margin: 0 auto 36px; line-height: 1.7; }
+  .cta-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding: 40px 48px;
+    font-size: 13px;
+  }
+  .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-logo { font-size: 15px; font-weight: 700; color: var(--white); }
+  .footer-logo span { color: #60b0f4; }
+  .footer-note { opacity: 0.5; font-size: 12px; margin-top: 3px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.6); font-size: 13px; transition: color .2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .tech-grid { grid-template-columns: repeat(2, 1fr); }
+    .demo-grid { grid-template-columns: 1fr; }
+    .flow-steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .flow-steps::before { display: none; }
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 24px; }
+    .hero { padding: 64px 24px 56px; }
+    footer { padding: 32px 24px; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Announce bar ── -->
+<div class="announce">
+  Purpose-built for mutual insurance carriers — the agentic claims workbench your team actually owns
+  <span>·</span>
+  A strategic product of The Mutual Group <span>·</span> Outperforms Sprout.ai and Stream on mutual-native workflows
+</div>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-logo-text">Claim<span>IQ</span></div>
+      <div class="nav-byline">A Mutual Group Innovation</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#demo">Live Demo</a>
+    <a href="#features">Features</a>
+    <a href="#compare">vs. Competitors</a>
+    <a href="#build">How We'd Build It</a>
+    <a href="#sprints">Roadmap</a>
+  </div>
+  <button class="nav-cta">Request Demo</button>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      Now available for GuideOne and TMG member carriers
+    </div>
+    <h1>Resolve Claims <em>60% Faster</em><br>with Agentic AI</h1>
+    <p>ClaimIQ is an autonomous claims intelligence workbench purpose-built for mutual carriers. Upload a FNOL packet, and our agent network handles the rest — from document parsing to settlement recommendation — in minutes, not days.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">See the Live Demo</button>
+      <button class="btn-outline">Talk to Our Team</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">60<span>%</span></div>
+        <div class="stat-label">Faster average cycle time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">94<span>%</span></div>
+        <div class="stat-label">Coverage match accuracy</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">40<span>%</span></div>
+        <div class="stat-label">Reduction in LAE</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$2.3<span>M</span></div>
+        <div class="stat-label">Annual savings per carrier</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Agent Demo ── -->
+<section class="demo-section" id="demo">
+  <div class="section-inner">
+    <div class="section-tag">Live Agent Demo</div>
+    <h2 class="section-h2">Watch ClaimIQ work a file in real time</h2>
+    <p class="section-sub">Submit a claim packet and four specialized agents — intake, coverage, fraud, and settlement — coordinate autonomously to deliver a complete recommendation for adjuster review.</p>
+
+    <div class="demo-grid">
+      <!-- Claim card -->
+      <div>
+        <div class="demo-claim-card">
+          <div class="demo-claim-header">
+            <span class="claim-badge">GL</span>
+            <span class="claim-title">Claim #GL-2024-88471</span>
+            <span class="claim-status">Processing</span>
+          </div>
+          <div class="demo-claim-body">
+            <div class="claim-meta">
+              <div class="claim-field">
+                <label>Policyholder</label>
+                <span>Riverside Community Church</span>
+              </div>
+              <div class="claim-field">
+                <label>Policy</label>
+                <span>GL-7824-B / GuideOne</span>
+              </div>
+              <div class="claim-field">
+                <label>Loss date</label>
+                <span>May 12, 2026</span>
+              </div>
+              <div class="claim-field">
+                <label>Loss type</label>
+                <span>Slip &amp; fall — parking lot</span>
+              </div>
+              <div class="claim-field">
+                <label>Claimant</label>
+                <span>David Harmon</span>
+              </div>
+              <div class="claim-field">
+                <label>Reported injuries</label>
+                <span>Fractured wrist, back strain</span>
+              </div>
+            </div>
+
+            <div class="docs-label">Documents received</div>
+            <div class="doc-item">
+              <span class="doc-icon">📄</span>
+              <span class="doc-name">FNOL-GL-88471.pdf</span>
+              <span class="doc-size">318 KB</span>
+              <span class="doc-check">✓</span>
+            </div>
+            <div class="doc-item">
+              <span class="doc-icon">📷</span>
+              <span class="doc-name">scene-photos-x4.zip</span>
+              <span class="doc-size">9.4 MB</span>
+              <span class="doc-check">✓</span>
+            </div>
+            <div class="doc-item">
+              <span class="doc-icon">🏥</span>
+              <span class="doc-name">ER-discharge-summary.pdf</span>
+              <span class="doc-size">204 KB</span>
+              <span class="doc-check">✓</span>
+            </div>
+            <div class="doc-item">
+              <span class="doc-icon">👁️</span>
+              <span class="doc-name">witness-statement-1.docx</span>
+              <span class="doc-size">48 KB</span>
+              <span class="doc-check">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent panel -->
+      <div>
+        <div class="demo-agent-panel">
+          <div class="agent-panel-header">
+            <span class="agent-icon">🤖</span>
+            <span class="agent-name">ClaimIQ Agent Network</span>
+            <span class="agent-model">GPT-4o · LangGraph · Azure</span>
+          </div>
+          <div class="agent-steps">
+
+            <div class="step done">
+              <span class="step-icon">✅</span>
+              <div class="step-content">
+                <div class="step-title">Documents ingested and classified</div>
+                <div class="step-detail">4 files · 9.9 MB total · FNOL, photos, medical, witness — all parsed via Azure Document Intelligence</div>
+              </div>
+              <span class="step-time">0.8s</span>
+            </div>
+
+            <div class="step done">
+              <span class="step-icon">✅</span>
+              <div class="step-content">
+                <div class="step-title">Policy GL-7824-B cross-referenced</div>
+                <div class="step-detail">Coverage confirmed: GL $1M occurrence · $2M aggregate · Occurrence date within policy period · No exclusions triggered</div>
+              </div>
+              <span class="step-time">1.4s</span>
+            </div>
+
+            <div class="step done">
+              <span class="step-icon">✅</span>
+              <div class="step-content">
+                <div class="step-title">Fraud signal analysis complete</div>
+                <div class="step-detail">0 flags detected · Injury consistent with mechanism · Claimant history: no prior claims · Witness corroborates timeline</div>
+              </div>
+              <span class="step-time">2.1s</span>
+            </div>
+
+            <div class="step done">
+              <span class="step-icon">✅</span>
+              <div class="step-content">
+                <div class="step-title">14 comparable settlements retrieved</div>
+                <div class="step-detail">Slip-and-fall · fractured wrist + soft tissue · similar jurisdiction · median settlement $44,800 · range $31K–$67K</div>
+              </div>
+              <span class="step-time">3.0s</span>
+            </div>
+
+            <div class="step done">
+              <span class="step-icon">✅</span>
+              <div class="step-content">
+                <div class="step-title">Reserve recommendation calculated</div>
+                <div class="step-detail">Recommended reserve: $52,000 · Includes medical specials $14,200 · General damages $31,000 · LAE $6,800</div>
+              </div>
+              <span class="step-time">3.7s</span>
+            </div>
+
+            <div class="step active">
+              <span class="step-icon">⚡</span>
+              <div class="step-content">
+                <div class="step-title">Drafting adjuster memo — awaiting your review</div>
+                <div class="step-detail">Settlement recommendation memo ready · NAIC audit trail logged · Ready for adjuster approval or override</div>
+              </div>
+              <span class="step-time">4.2s</span>
+            </div>
+
+          </div>
+
+          <div class="agent-output">
+            <div class="output-label">AI recommendation</div>
+            <div class="output-rec">Settle at $47,500</div>
+            <div class="output-sub">P50 of comparable outcomes · Low litigation risk · Coverage confirmed · 0 fraud flags</div>
+            <div class="output-actions">
+              <button class="output-btn approve">✓ Approve &amp; Send Offer</button>
+              <button class="output-btn review">Review Memo</button>
+              <button class="output-btn decline">Override</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Features ── -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-tag">What ClaimIQ Does</div>
+    <h2 class="section-h2">Four agents. One coordinated outcome.</h2>
+    <p class="section-sub">Each agent is specialized, auditable, and designed to hand off seamlessly to the next — giving adjusters a complete recommendation they can approve, modify, or override in a single click.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📑</div>
+        <div class="feature-title">Agentic document intelligence</div>
+        <div class="feature-desc">FNOL forms, medical records, repair estimates, photos, and witness statements ingested and structured automatically via Azure Document Intelligence. No manual keying.</div>
+        <div class="feature-link">Learn more →</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Real-time policy cross-reference</div>
+        <div class="feature-desc">Instant match against carrier policy data. Coverage limits, exclusions, occurrence dates, and endorsements surfaced before any human touches the file.</div>
+        <div class="feature-link">Learn more →</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <div class="feature-title">ML fraud signal detection</div>
+        <div class="feature-desc">Multi-model ensemble checks claimant history, injury-mechanism consistency, provider flags, and pattern anomalies across your carrier's historical claims corpus.</div>
+        <div class="feature-link">Learn more →</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Settlement benchmarking</div>
+        <div class="feature-desc">RAG-powered retrieval across comparable historical claims — same loss type, jurisdiction, and injury severity — to anchor reserve recommendations in real carrier data.</div>
+        <div class="feature-link">Learn more →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── How it works ── -->
+<section class="how-section">
+  <div class="section-inner">
+    <div class="section-tag">Agentic workflow</div>
+    <h2 class="section-h2">From FNOL to recommendation in under 5 seconds</h2>
+    <p class="section-sub">Six coordinated steps, fully auditable, with every agent action logged for NAIC compliance review.</p>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num active">1</div>
+        <div class="flow-step-title">FNOL received</div>
+        <div class="flow-step-desc">Documents uploaded via portal or API — any format accepted</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num active">2</div>
+        <div class="flow-step-title">Parse &amp; classify</div>
+        <div class="flow-step-desc">Azure Document Intelligence extracts structured data from each file</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num active">3</div>
+        <div class="flow-step-title">Policy match</div>
+        <div class="flow-step-desc">Coverage agent queries policy system in real time — confirms or flags gaps</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num active">4</div>
+        <div class="flow-step-title">Fraud screen</div>
+        <div class="flow-step-desc">ML model scores claim against 40+ fraud signals using carrier history</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num active">5</div>
+        <div class="flow-step-title">Benchmark &amp; reserve</div>
+        <div class="flow-step-desc">Vector search retrieves comparable settlements; GPT-4o generates reserve recommendation</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num active">6</div>
+        <div class="flow-step-title">Adjuster review</div>
+        <div class="flow-step-desc">One-click approve, modify, or override — full audit trail logged to Purview</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Competitor comparison ── -->
+<section class="compare-section" id="compare">
+  <div class="section-inner">
+    <div class="section-tag">Competitive landscape</div>
+    <h2 class="section-h2">Built for mutuals. Sprout and Stream were not.</h2>
+    <p class="section-sub">The insurtech claims AI market is growing fast — but existing tools were designed for large commercial carriers, not the mutual segment. ClaimIQ is the only platform built on your data, your policies, and your Microsoft stack.</p>
+
+    <div class="compare-table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th style="width:32%">Capability</th>
+            <th class="highlight">ClaimIQ (TMG)</th>
+            <th>Sprout.ai</th>
+            <th>Stream</th>
+            <th>Manual Process</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">Mutual-carrier native design</td>
+            <td class="highlight check">✓</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Fully agentic workflow</td>
+            <td class="highlight check">✓</td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Real-time policy cross-reference</td>
+            <td class="highlight check">✓</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="check">✓</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Trained on your carrier's data</td>
+            <td class="highlight check">✓</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Microsoft / Azure ecosystem</td>
+            <td class="highlight check">✓</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">NAIC audit trail built-in</td>
+            <td class="highlight check">✓</td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Adjuster override &amp; audit loop</td>
+            <td class="highlight check">✓</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="check">✓</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Comparable settlement retrieval (RAG)</td>
+            <td class="highlight check">✓</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="partial">Partial</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+          <tr>
+            <td class="row-label">Average cycle time reduction</td>
+            <td class="highlight" style="font-weight:700;color:#0a4f8f;">60%</td>
+            <td>~35%</td>
+            <td>~40%</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── How we'd build it ── -->
+<section class="tech-section" id="build">
+  <div class="section-inner">
+    <div class="section-tag">Technical architecture</div>
+    <h2 class="section-h2">How we'd build it</h2>
+    <p class="section-sub">ClaimIQ is designed to run entirely within TMG's existing Microsoft Azure environment — no new vendor contracts, no data leaving the perimeter, full compliance from day one.</p>
+
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-layer">Reasoning</div>
+        <div class="tech-name">Azure OpenAI — GPT-4o</div>
+        <div class="tech-desc">Primary reasoning engine for coverage analysis, settlement memos, and fraud narrative synthesis. All calls routed through Azure's private endpoint — data never hits OpenAI infrastructure directly.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Orchestration</div>
+        <div class="tech-name">LangGraph (multi-agent)</div>
+        <div class="tech-desc">Stateful agent graph managing the four-agent pipeline: intake → coverage → fraud → settlement. Each agent is independently observable, testable, and replaceable.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Document AI</div>
+        <div class="tech-name">Azure Document Intelligence</div>
+        <div class="tech-desc">Pre-trained models for FNOL forms, medical records, and repair estimates. Custom model fine-tuned on GuideOne's historical document corpus for carrier-specific layouts.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Retrieval (RAG)</div>
+        <div class="tech-name">Azure AI Search (vector)</div>
+        <div class="tech-desc">Indexes the carrier's historical claims for comparable-settlement retrieval. Hybrid search (vector + keyword) with metadata filters for loss type, jurisdiction, and injury code.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Data store</div>
+        <div class="tech-name">Azure PostgreSQL Flexible</div>
+        <div class="tech-desc">Relational store for claims, policy data, adjuster actions, and audit events. Row-level security by carrier — multi-tenant ready for TMG's full member network.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Identity &amp; auth</div>
+        <div class="tech-name">Entra ID (Azure AD)</div>
+        <div class="tech-desc">SSO via existing carrier Microsoft tenants. Role-based access: adjuster, supervisor, auditor. No new credentials — works with existing M365 licensing.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Compliance</div>
+        <div class="tech-name">Microsoft Purview</div>
+        <div class="tech-desc">Every agent action — document read, policy query, recommendation generated, adjuster override — logged with full lineage. NAIC-ready audit export in one click.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-layer">Reporting</div>
+        <div class="tech-name">Power BI Embedded</div>
+        <div class="tech-desc">Real-time dashboards for cycle time, reserve accuracy, fraud flag rates, and LAE trends — embedded directly in the ClaimIQ UI using existing Power BI Premium licenses.</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:22px;font-weight:700;color:var(--navy);margin-top:64px;margin-bottom:8px;letter-spacing:-0.01em;">Agent pipeline — step by step</h3>
+    <p style="font-size:15px;color:var(--gray);margin-bottom:0;">How the four agents coordinate from document receipt to adjuster decision.</p>
+
+    <div class="rag-flow">
+      <div class="rag-step">
+        <div class="rag-num">1</div>
+        <div class="rag-content">
+          <div class="rag-title">FNOL submission received via portal or API</div>
+          <div class="rag-desc">Adjuster or policyholder uploads the claim packet. Azure Blob Storage ingests files; an Event Grid trigger fires the LangGraph pipeline. Supported: PDF, DOCX, XLSX, JPEG, PNG, TIFF.</div>
+        </div>
+      </div>
+      <div class="rag-step">
+        <div class="rag-num">2</div>
+        <div class="rag-content">
+          <div class="rag-title">Intake agent parses and classifies all documents</div>
+          <div class="rag-desc">Azure Document Intelligence runs pre-built + custom models. Outputs structured JSON: claimant info, loss date, injury codes, provider name, treatment cost, witness summary. Confidence scores flag low-accuracy fields for human review.</div>
+        </div>
+      </div>
+      <div class="rag-step">
+        <div class="rag-num">3</div>
+        <div class="rag-content">
+          <div class="rag-title">Coverage agent queries the policy system in real time</div>
+          <div class="rag-desc">MCP (Model Context Protocol) connector calls the carrier's policy administration system API. Returns: coverage type, limits, deductibles, exclusions, and endorsements. Agent reasons over the structured policy data and flags any coverage questions for adjuster attention.</div>
+        </div>
+      </div>
+      <div class="rag-step">
+        <div class="rag-num">4</div>
+        <div class="rag-content">
+          <div class="rag-title">Fraud agent scores the claim against 40+ signals</div>
+          <div class="rag-desc">Gradient-boosted model trained on carrier's historical claims. Checks: claimant prior-claim frequency, injury-mechanism consistency, provider reputation, reporting delay, and witness corroboration. GPT-4o synthesizes a narrative fraud assessment for adjuster review.</div>
+        </div>
+      </div>
+      <div class="rag-step">
+        <div class="rag-num">5</div>
+        <div class="rag-content">
+          <div class="rag-title">Settlement agent retrieves comparables and generates recommendation</div>
+          <div class="rag-desc">Hybrid RAG search (Azure AI Search) retrieves 10–20 comparable settled claims filtered by loss type, injury severity code, and jurisdiction. GPT-4o reasons over the retrieved cases and the current claim to produce a reserve recommendation with confidence interval and rationale.</div>
+        </div>
+      </div>
+      <div class="rag-step">
+        <div class="rag-num">6</div>
+        <div class="rag-content">
+          <div class="rag-title">Adjuster receives one-click decision interface — full audit trail logged</div>
+          <div class="rag-desc">The complete recommendation — reserve amount, comparable citations, coverage summary, fraud score, and draft settlement memo — is presented to the adjuster. Every action (approve, modify, override) is logged to Microsoft Purview with agent reasoning attached. Override triggers human-review queue and prompts a justification note.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Sprint plan ── -->
+<section class="sprint-section" id="sprints">
+  <div class="section-inner">
+    <div class="section-tag">Delivery roadmap</div>
+    <h2 class="section-h2">From kickoff to carrier production in 10 weeks</h2>
+    <p class="section-sub">Phased delivery with shippable value at every sprint gate — adjusters can start using ClaimIQ on a limited claim type by week 4.</p>
+
+    <table class="sprint">
+      <thead>
+        <tr>
+          <th>Sprint</th>
+          <th>Weeks</th>
+          <th>Theme</th>
+          <th>Deliverables</th>
+          <th>Gate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="sprint-badge s1">Sprint 1</span></td>
+          <td>1–2</td>
+          <td>Document ingestion</td>
+          <td>Azure Document Intelligence integration · FNOL form parser · File upload portal · Structured JSON output · Confidence flagging UI</td>
+          <td>Parse accuracy ≥ 92% on 200 historical FNOLs</td>
+        </tr>
+        <tr>
+          <td><span class="sprint-badge s2">Sprint 2</span></td>
+          <td>3–4</td>
+          <td>Coverage &amp; policy agent</td>
+          <td>MCP connector to policy admin system · Coverage confirmation UI · Exclusion flagging · Adjuster alert for coverage gaps · Read-only beta for 2 adjusters</td>
+          <td>Coverage match accuracy ≥ 95% on test set</td>
+        </tr>
+        <tr>
+          <td><span class="sprint-badge s3">Sprint 3</span></td>
+          <td>5–6</td>
+          <td>Fraud detection</td>
+          <td>ML fraud scoring model · Signal dashboard · Narrative fraud summary (GPT-4o) · Purview audit logging · Fraud escalation workflow</td>
+          <td>AUC ≥ 0.88 on held-out fraud labels</td>
+        </tr>
+        <tr>
+          <td><span class="sprint-badge s4">Sprint 4</span></td>
+          <td>7–8</td>
+          <td>Settlement benchmarking</td>
+          <td>Azure AI Search vector index · Comparable retrieval UI · Reserve recommendation engine · Settlement memo generator · Power BI dashboard v1</td>
+          <td>Reserve MAE ≤ 12% vs. actual settled amount</td>
+        </tr>
+        <tr>
+          <td><span class="sprint-badge s5">Sprint 5</span></td>
+          <td>9–10</td>
+          <td>Production &amp; hardening</td>
+          <td>Entra ID SSO · Role-based access (adjuster/supervisor/auditor) · NAIC audit export · Load testing · Carrier onboarding runbook · Adjuster training materials</td>
+          <td>Production launch · p95 latency &lt; 8s · Full audit trail verified</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+  <div class="section-inner">
+    <h2>Ready to run ClaimIQ on your first 100 files?</h2>
+    <p>We'll co-develop the proof of concept using your carrier's historical claims data — no vendor contract, no black box, no data leaving Azure. You own the IP.</p>
+    <div class="cta-btns">
+      <button class="btn-primary">Schedule a Working Session</button>
+      <button class="btn-outline">Talk to Our Team</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Claim<span>IQ</span> · The Mutual Group</div>
+      <div class="footer-note">1111 Ashworth Road · West Des Moines, IA 50265 · corpdev@themutualgroup.com</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Who We Are</a>
+      <a href="#">Solutions</a>
+      <a href="#">Join Our Team</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">LinkedIn</a>
+    </div>
+    <div style="font-size:12px;opacity:0.45;text-align:right;">
+      © 2026 The Mutual Group<br>
+      Demo · Internal Use Only
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
